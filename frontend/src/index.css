@@ -4,48 +4,77 @@
 
 @layer base {
   :root {
-    color-scheme: light dark;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    color-scheme: light;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    color-scheme: dark;
   }
   body {
-    @apply antialiased;
+    @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv11", "ss01";
   }
   mark {
-    @apply bg-swe-yellow/40 text-inherit rounded-sm px-0.5;
+    @apply bg-muted text-inherit rounded-sm px-0.5;
   }
 }
 
 @layer components {
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-1.5
-           text-sm font-medium transition-colors
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-swe-blue;
+            text-sm font-medium transition-colors
+            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
   }
   .btn-primary {
-    @apply btn bg-swe-blue text-white hover:bg-swe-blueDark;
+    @apply btn bg-primary text-primary-foreground hover:bg-primary/90;
   }
   .btn-ghost {
-    @apply btn text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800;
+    @apply btn text-foreground hover:bg-accent hover:text-accent-foreground;
   }
   .chip {
-    @apply inline-flex items-center gap-1 rounded-full border border-slate-300
-           dark:border-slate-700 px-2 py-0.5 text-xs
-           bg-white dark:bg-slate-900;
+    @apply inline-flex items-center gap-1 rounded-full border border-border
+           px-2 py-0.5 text-xs bg-background;
   }
   .chip-active {
-    @apply bg-swe-blue text-white border-swe-blue;
+    @apply bg-primary text-primary-foreground border-primary;
   }
   .card {
-    @apply rounded-xl border border-slate-200 dark:border-slate-800
-           bg-white dark:bg-slate-900 shadow-sm;
+    @apply rounded-xl border border-border bg-card text-card-foreground shadow-sm;
   }
   .input {
-    @apply w-full rounded-md border border-slate-300 dark:border-slate-700
-           bg-white dark:bg-slate-900 px-3 py-2 text-sm
-           focus:outline-none focus:ring-2 focus:ring-swe-blue;
+    @apply w-full rounded-md border border-input bg-background px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-ring;
   }
   .label {
-    @apply text-xs font-semibold uppercase tracking-wider text-slate-500
-           dark:text-slate-400;
+    @apply text-xs font-semibold uppercase tracking-wider text-muted-foreground;
   }
 }

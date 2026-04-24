@@ -29,14 +29,14 @@ export default function SourcesPage() {
     }
   };
 
-  if (!data) return <div className="p-4 text-slate-500">loading…</div>;
+  if (!data) return <div className="p-4 text-muted-foreground">loading…</div>;
 
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
           <h1 className="text-xl font-semibold">Sources</h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-muted-foreground">
             {data.total_grants.toLocaleString()} grants · embedder:{" "}
             <code className="text-xs">{data.embedder}</code>
           </p>
@@ -54,7 +54,7 @@ export default function SourcesPage() {
 
       <div className="card overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="bg-slate-100 dark:bg-slate-800 text-left">
+          <thead className="bg-muted text-left">
             <tr>
               <th className="p-3">Source</th>
               <th className="p-3 text-right">Records</th>
@@ -66,25 +66,25 @@ export default function SourcesPage() {
           </thead>
           <tbody>
             {data.sources.map((s) => (
-              <tr key={s.name} className="border-t border-slate-200 dark:border-slate-800">
+              <tr key={s.name} className="border-t border-border">
                 <td className="p-3 font-medium">{sourceLabel(s.name)}</td>
                 <td className="p-3 text-right tabular-nums">
                   {s.records.toLocaleString()}
                 </td>
-                <td className="p-3 text-slate-500 text-xs">
+                <td className="p-3 text-muted-foreground text-xs">
                   {s.last_run ? new Date(s.last_run).toLocaleString() : "—"}
                 </td>
                 <td className="p-3 text-right tabular-nums">{s.inserted ?? "—"}</td>
                 <td className="p-3 text-right tabular-nums">{s.updated ?? "—"}</td>
                 <td className="p-3">
                   {s.ok === true && (
-                    <span className="chip bg-emerald-100 dark:bg-emerald-900/40 border-transparent">
+                    <span className="chip bg-muted text-muted-foreground border-transparent">
                       ok
                     </span>
                   )}
                   {s.ok === false && (
                     <span
-                      className="chip bg-rose-100 dark:bg-rose-900/40 border-transparent"
+                      className="chip bg-primary text-primary-foreground border-transparent"
                       title={s.error ?? ""}
                     >
                       error

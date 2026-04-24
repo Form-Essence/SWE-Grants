@@ -120,7 +120,7 @@ export default function CustomPage() {
     <section className="space-y-6">
       <div>
         <h1 className="text-xl font-semibold">Custom calls for projects</h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-muted-foreground">
           Add grants, open calls, or funding opportunities not yet covered by an
           automated source. They become searchable immediately (embedded on save).
         </p>
@@ -164,7 +164,7 @@ export default function CustomPage() {
           <button type="button" className="btn-ghost" onClick={() => setForm(EMPTY)}>
             Reset
           </button>
-          {error && <span className="text-rose-600 text-xs">{error}</span>}
+          {error && <span className="text-foreground text-xs">{error}</span>}
         </div>
       </form>
 
@@ -174,7 +174,7 @@ export default function CustomPage() {
           <div key={g.id} className="relative">
             <GrantCard grant={g} />
             <button
-              className="absolute top-3 right-3 text-xs text-rose-600 hover:underline"
+              className="absolute top-3 right-3 text-xs text-muted-foreground hover:text-foreground hover:underline"
               onClick={() => onDelete(g.id)}
             >
               delete

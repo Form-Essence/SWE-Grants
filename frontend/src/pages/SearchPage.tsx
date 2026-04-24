@@ -95,7 +95,7 @@ export default function SearchPage() {
               onChange={(e) => setPayload({ ...payload, q: e.target.value })}
             />
           </div>
-          <div className="mt-2 text-xs text-slate-500">
+          <div className="mt-2 text-xs text-muted-foreground">
             Semantic + keyword search across Swedish grants.
             {totalFiltersActive > 0 && (
               <span className="ml-2 chip chip-active">{totalFiltersActive} filters</span>
@@ -104,12 +104,12 @@ export default function SearchPage() {
         </div>
 
         {error && (
-          <div className="card p-3 border-rose-300 text-rose-700 dark:text-rose-300">
+          <div className="card p-3 border-primary text-foreground">
             {error}
           </div>
         )}
 
-        <div className="flex items-center justify-between text-sm text-slate-500">
+        <div className="flex items-center justify-between text-sm text-muted-foreground">
           <div>
             {loading
               ? "searching…"
@@ -126,10 +126,11 @@ export default function SearchPage() {
               grant={h.grant}
               score={h.score}
               snippet={h.snippet}
+              showBookmark
             />
           ))}
           {!loading && hits && hits.length === 0 && (
-            <div className="card p-8 text-center text-slate-500">
+            <div className="card p-8 text-center text-muted-foreground">
               No matches. Try removing filters or using a different phrasing.
             </div>
           )}

@@ -17,7 +17,7 @@ function toggleIn(arr: string[] | undefined, key: string): string[] {
 export default function FilterSidebar({ facets, value, onChange }: Props) {
   if (!facets) {
     return (
-      <aside className="card p-4 h-fit sticky top-20 text-sm text-slate-500">
+      <aside className="card p-4 h-fit sticky top-20 text-sm text-muted-foreground">
         loading filters…
       </aside>
     );
@@ -57,7 +57,7 @@ export default function FilterSidebar({ facets, value, onChange }: Props) {
                   type="checkbox"
                   checked={active}
                   onChange={() => set("sources", toggleIn(value.sources, s))}
-                  className="accent-swe-blue"
+                  className="accent-foreground"
                 />
                 <span>{sourceLabel(s)}</span>
               </label>

@@ -25,15 +25,15 @@ function ThemeToggle() {
 
 function Nav() {
   const link =
-    "px-3 py-1.5 text-sm rounded-md hover:bg-slate-200/60 dark:hover:bg-slate-800";
-  const active = "bg-slate-200 dark:bg-slate-800 font-medium";
+    "px-3 py-1.5 text-sm rounded-md hover:bg-accent hover:text-accent-foreground";
+  const active = "bg-accent text-accent-foreground font-medium";
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-border bg-background/80 backdrop-blur">
       <div className="mx-auto max-w-7xl px-4 h-14 flex items-center gap-4">
         <Link to="/" className="flex items-center gap-2">
-          <span className="inline-block w-5 h-5 bg-swe-blue relative rounded-sm">
-            <span className="absolute left-[6px] top-0 w-[4px] h-full bg-swe-yellow" />
-            <span className="absolute top-[6px] left-0 w-full h-[4px] bg-swe-yellow" />
+          <span className="inline-block w-5 h-5 bg-[#006AA7] relative rounded-sm">
+            <span className="absolute left-[6px] top-0 w-[4px] h-full bg-[#FECC00]" />
+            <span className="absolute top-[6px] left-0 w-full h-[4px] bg-[#FECC00]" />
           </span>
           <span className="font-semibold tracking-tight">Swedish Grants</span>
         </Link>
@@ -79,7 +79,7 @@ export default function App() {
       <main className="mx-auto max-w-7xl w-full px-4 py-6 flex-1">
         <Outlet />
       </main>
-      <footer className="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500">
+      <footer className="border-t border-border py-4 text-center text-xs text-muted-foreground">
         Aggregates open data from Swedish funders. Not affiliated with any agency.
       </footer>
     </div>

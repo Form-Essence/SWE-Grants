@@ -16,10 +16,10 @@ import {
 } from "@/lib/format";
 
 const tone: Record<string, string> = {
-  ok: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
-  warn: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
-  late: "bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300",
-  none: "bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
+  ok: "bg-muted text-muted-foreground",
+  warn: "bg-secondary text-secondary-foreground font-medium",
+  late: "bg-primary text-primary-foreground font-semibold",
+  none: "bg-muted text-muted-foreground",
 };
 
 export default function GrantPage() {
@@ -41,8 +41,8 @@ export default function GrantPage() {
       .catch(() => setSimilar([]));
   }, [id]);
 
-  if (error) return <div className="card p-4 text-rose-600">{error}</div>;
-  if (!grant) return <div className="p-4 text-slate-500">loading…</div>;
+  if (error) return <div className="card p-4 text-foreground">{error}</div>;
+  if (!grant) return <div className="p-4 text-muted-foreground">loading…</div>;
 
   const dl = deadlineInfo(grant.deadline);
 
@@ -66,7 +66,7 @@ export default function GrantPage() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
       <article className="card p-6">
-        <Link to="/" className="text-xs text-slate-500 hover:text-swe-blue">
+        <Link to="/" className="text-xs text-muted-foreground hover:underline">
           ← back to search
         </Link>
         <h1 className="mt-2 text-2xl font-semibold leading-tight">
@@ -148,7 +148,7 @@ export default function GrantPage() {
       <aside className="space-y-3">
         <div className="label">Similar grants</div>
         {similar.length === 0 && (
-          <div className="text-sm text-slate-500">No neighbors yet.</div>
+            <div className="text-sm text-muted-foreground">No neighbors yet.</div>
         )}
         {similar.map((s) => (
           <GrantCard key={s.grant.id} grant={s.grant} compact />
