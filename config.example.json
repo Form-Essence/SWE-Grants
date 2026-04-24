@@ -1,0 +1,30 @@
+{
+  "db": {
+    "path": "./data/grants.db"
+  },
+  "embedder": {
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  },
+  "gdp_keys": {
+    "vinnova": "",
+    "formas": "",
+    "forte": "",
+    "vr": "",
+    "energimyndigheten": ""
+  },
+  "ingest": {
+    "cron_hour": 3,
+    "cron_minute": 15,
+    "run_on_startup": true
+  },
+  "admin": {
+    "user": "",
+    "password": ""
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "log_level": "info",
+    "frontend_dist": "./frontend/dist"
+  }
+}

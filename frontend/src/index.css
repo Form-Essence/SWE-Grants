@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  body {
+    @apply antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  mark {
+    @apply bg-swe-yellow/40 text-inherit rounded-sm px-0.5;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-1.5
+           text-sm font-medium transition-colors
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-swe-blue;
+  }
+  .btn-primary {
+    @apply btn bg-swe-blue text-white hover:bg-swe-blueDark;
+  }
+  .btn-ghost {
+    @apply btn text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-slate-300
+           dark:border-slate-700 px-2 py-0.5 text-xs
+           bg-white dark:bg-slate-900;
+  }
+  .chip-active {
+    @apply bg-swe-blue text-white border-swe-blue;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 dark:border-slate-800
+           bg-white dark:bg-slate-900 shadow-sm;
+  }
+  .input {
+    @apply w-full rounded-md border border-slate-300 dark:border-slate-700
+           bg-white dark:bg-slate-900 px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-swe-blue;
+  }
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wider text-slate-500
+           dark:text-slate-400;
+  }
+}

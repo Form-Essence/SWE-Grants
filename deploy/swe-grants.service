@@ -1,0 +1,25 @@
+[Unit]
+Description=Swedish Grants Search (FastAPI + SQLite)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User={{USER}}
+Group={{GROUP}}
+WorkingDirectory={{PWD}}
+Environment=PYTHONUNBUFFERED=1
+# Config is read from ./config.json relative to WorkingDirectory.
+ExecStart={{PWD}}/backend/.venv/bin/uvicorn --app-dir {{PWD}}/backend app.main:app --host 0.0.0.0 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=5s
+
+# Hardening (loosen if your server refuses to boot under these)
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+PrivateTmp=true
+ReadWritePaths={{PWD}}/data
+
+[Install]
+WantedBy=multi-user.target
